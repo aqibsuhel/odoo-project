@@ -1,0 +1,12 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_rental_vehicle_category_all,rental.vehicle.category.all,model_rental_vehicle_category,base.group_user,1,1,1,1
+access_rental_booking_all,rental.booking.all,model_rental_booking,base.group_user,1,1,1,1
+access_rental_contract_all,rental.contract.all,model_rental_contract,base.group_user,1,1,1,1
+access_rental_pricing_all,rental.pricing.all,model_rental_pricing,base.group_user,1,1,1,0
+access_rental_maintenance_all,rental.maintenance.all,model_rental_maintenance,base.group_user,1,1,1,1
+access_rental_insurance_all,rental.insurance.all,model_rental_insurance,base.group_user,1,1,1,1
+access_rental_accident_all,rental.accident.all,model_rental_accident,base.group_user,1,1,1,1
+access_rental_driver_all,rental.driver.all,model_rental_driver,base.group_user,1,1,1,1
+access_rental_addon_all,rental.addon.all,model_rental_addon,base.group_user,1,1,1,1
+access_vendor_order_user,vendor.order.user,model_vendor_order,base.group_user,1,1,1,1
+access_vendor_order_import_wizard_user,vendor.order.import.wizard.user,model_vendor_order_import_wizard,base.group_user,1,1,1,1

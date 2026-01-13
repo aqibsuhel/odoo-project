@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- Rental Booking List View -->
+        <record id="view_rental_booking_tree" model="ir.ui.view">
+            <field name="name">rental.booking.list</field>
+            <field name="model">rental.booking</field>
+            <field name="arch" type="xml">
+                <list string="Rental Bookings">
+                    <field name="name"/>
+                    <field name="booking_date"/>
+                    <field name="customer_id"/>
+                    <field name="vehicle_id"/>
+                    <field name="start_date"/>
+                    <field name="end_date"/>
+                    <field name="duration_days"/>
+                    <field name="total_amount"/>
+                    <field name="state"/>
+                </list>
+            </field>
+        </record>
+
+        <!-- Rental Booking Form View -->
+        <record id="view_rental_booking_form" model="ir.ui.view">
+            <field name="name">rental.booking.form</field>
+            <field name="model">rental.booking</field>
+            <field name="arch" type="xml">
+                <form string="Rental Booking">
+                    <header>
+                        <button name="action_confirm" string="Confirm" type="object" invisible="state != 'draft'"/>
+                        <button name="action_create_contract" string="Create Contract" type="object" invisible="state != 'confirmed'"/>
+                        <button name="action_cancel" string="Cancel" type="object" invisible="state not in ['draft', 'confirmed']"/>
+                        <field name="state" widget="statusbar"/>
+                    </header>
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="name" readonly="1"/>
+                                <field name="customer_id"/>
+                                <field name="vehicle_id"/>
+                                <field name="booking_date"/>
+                            </group>
+                            <group>
+                                <field name="start_date"/>
+                                <field name="end_date"/>
+                                <field name="duration_days"/>
+                                <field name="pickup_location"/>
+                                <field name="dropoff_location"/>
+                            </group>
+                        </group>
+                        <notebook>
+                            <page string="Pricing">
+                                <group>
+                                    <group>
+                                        <field name="base_price"/>
+                                        <field name="addon_price"/>
+                                        <field name="insurance_cost"/>
+                                        <field name="discount_amount"/>
+                                        <field name="total_amount"/>
+                                        <field name="deposit_amount"/>
+                                    </group>
+                                    <group>
+                                        <field name="insurance_type"/>
+                                        <field name="driver_required"/>
+                                        <field name="driver_id" invisible="not driver_required"/>
+                                        <field name="payment_status"/>
+                                    </group>
+                                </group>
+                                <field name="addon_ids" widget="many2many_tags"/>
+                            </page>
+                            <page string="Notes">
+                                <group>
+                                    <field name="customer_notes" placeholder="Customer requirements..."/>
+                                    <field name="notes" placeholder="Internal notes..."/>
+                                </group>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <!-- Rental Booking Search View -->
+        <record id="view_rental_booking_search" model="ir.ui.view">
+            <field name="name">rental.booking.search</field>
+            <field name="model">rental.booking</field>
+            <field name="arch" type="xml">
+                <search string="Search Bookings">
+                    <field name="name"/>
+                    <field name="customer_id"/>
+                    <field name="vehicle_id"/>
+                    <filter string="Draft" name="draft" domain="[('state', '=', 'draft')]"/>
+                    <filter string="Confirmed" name="confirmed" domain="[('state', '=', 'confirmed')]"/>
+                    <filter string="Ongoing" name="ongoing" domain="[('state', '=', 'ongoing')]"/>
+                </search>
+            </field>
+        </record>
+
+        <!-- Rental Booking Action -->
+        <record id="action_rental_booking" model="ir.actions.act_window">
+            <field name="name">Rental Bookings</field>
+            <field name="res_model">rental.booking</field>
+            <field name="view_mode">list,form</field>
+        </record>
+
+    </data>
+</odoo>

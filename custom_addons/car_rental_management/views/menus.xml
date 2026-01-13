@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- Main Menu -->
+        <menuitem id="menu_car_rental_root"
+                  name="Car Rental"
+                  sequence="10"/>
+
+        <!-- Rental Operations -->
+        <menuitem id="menu_rental_operations"
+                  name="Rental"
+                  parent="menu_car_rental_root"
+                  sequence="10"/>
+
+        <menuitem id="menu_rental_bookings"
+                  name="Bookings"
+                  parent="menu_rental_operations"
+                  action="action_rental_booking"
+                  sequence="10"/>
+
+        <menuitem id="menu_rental_contracts"
+                  name="Contracts"
+                  parent="menu_rental_operations"
+                  action="action_rental_contract"
+                  sequence="20"/>
+
+        <!-- Fleet Management -->
+        <menuitem id="menu_fleet_management"
+                  name="Fleet"
+                  parent="menu_car_rental_root"
+                  sequence="20"/>
+
+        <menuitem id="menu_fleet_vehicles"
+                  name="Vehicles"
+                  parent="menu_fleet_management"
+                  action="fleet.fleet_vehicle_action"
+                  sequence="10"/>
+
+        <menuitem id="menu_vehicle_categories"
+                  name="Vehicle Categories"
+                  parent="menu_fleet_management"
+                  action="action_vehicle_category"
+                  sequence="20"/>
+
+        <!-- Customers -->
+        <menuitem id="menu_rental_customers"
+                  name="Customers"
+                  parent="menu_car_rental_root"
+                  action="action_rental_customers"
+                  sequence="30"/>
+
+    </data>
+</odoo>

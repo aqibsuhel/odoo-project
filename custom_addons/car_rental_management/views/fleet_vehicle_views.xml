@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- Minimal Fleet Vehicle Form Extension - Just Add Tab -->
+        <record id="fleet_vehicle_view_form_rental_minimal" model="ir.ui.view">
+            <field name="name">fleet.vehicle.form.rental.minimal</field>
+            <field name="model">fleet.vehicle</field>
+            <field name="inherit_id" ref="fleet.fleet_vehicle_view_form"/>
+            <field name="arch" type="xml">
+
+                <!-- Only add a new tab with rental fields -->
+                <xpath expr="//notebook" position="inside">
+                    <page string="🚗 Rental Settings" name="rental_settings">
+                        <group>
+                            <group string="Rental Configuration">
+                                <field name="rental_status"/>
+                                <field name="vehicle_category_id"/>
+                                <field name="plate_number"/>
+                                <field name="current_mileage"/>
+                                <field name="fuel_type"/>
+                                <field name="transmission"/>
+                            </group>
+                            <group string="Pricing">
+                                <field name="daily_rate" readonly="1"/>
+                                <field name="weekly_rate" readonly="1"/>
+                                <field name="monthly_rate" readonly="1"/>
+                            </group>
+                        </group>
+                        <group>
+                            <group string="Vehicle Info">
+                                <field name="chassis_number"/>
+                                <field name="color"/>
+                                <field name="seats"/>
+                                <field name="doors"/>
+                            </group>
+                            <group string="Statistics">
+                                <field name="total_rentals"/>
+                                <field name="total_revenue"/>
+                                <field name="purchase_cost"/>
+                                <field name="purchase_date"/>
+                            </group>
+                        </group>
+                    </page>
+                </xpath>
+
+            </field>
+        </record>
+
+    </data>
+</odoo>

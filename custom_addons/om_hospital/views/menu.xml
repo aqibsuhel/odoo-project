@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id = "menu_hospital_root"
+              name = "hms"
+    />
+    <menuitem id = "front_desk"
+              name = "front desk"
+              parent = "menu_hospital_root"
+    />
+    <menuitem id = "menu_patients"
+              name = "patients"
+              parent = "front_desk"
+              action = "action_hospital_patient"
+    />
+
+</odoo>
+

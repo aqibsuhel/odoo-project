@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+
+        <!-- Booking Sequence -->
+        <record id="seq_rental_booking" model="ir.sequence">
+            <field name="name">Rental Booking</field>
+            <field name="code">rental.booking</field>
+            <field name="prefix">BK</field>
+            <field name="padding">5</field>
+            <field name="company_id" eval="False"/>
+        </record>
+
+        <!-- Contract Sequence -->
+        <record id="seq_rental_contract" model="ir.sequence">
+            <field name="name">Rental Contract</field>
+            <field name="code">rental.contract</field>
+            <field name="prefix">RC</field>
+            <field name="padding">5</field>
+            <field name="company_id" eval="False"/>
+        </record>
+
+        <!-- Maintenance Sequence -->
+        <record id="seq_rental_maintenance" model="ir.sequence">
+            <field name="name">Rental Maintenance</field>
+            <field name="code">rental.maintenance</field>
+            <field name="prefix">MT</field>
+            <field name="padding">5</field>
+            <field name="company_id" eval="False"/>
+        </record>
+
+        <!-- Insurance Sequence -->
+        <record id="seq_rental_insurance" model="ir.sequence">
+            <field name="name">Rental Insurance</field>
+            <field name="code">rental.insurance</field>
+            <field name="prefix">IN</field>
+            <field name="padding">5</field>
+            <field name="company_id" eval="False"/>
+        </record>
+
+        <!-- Accident Sequence -->
+        <record id="seq_rental_accident" model="ir.sequence">
+            <field name="name">Rental Accident</field>
+            <field name="code">rental.accident</field>
+            <field name="prefix">AC</field>
+            <field name="padding">5</field>
+            <field name="company_id" eval="False"/>
+        </record>
+
+    </data>
+</odoo>

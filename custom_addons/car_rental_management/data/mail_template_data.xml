@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- Mail templates will be defined here -->
+        <!-- Booking confirmation, contract reminder, etc. -->
+    </data>
+</odoo>

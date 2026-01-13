@@ -1,0 +1,197 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- Vendor Order List View -->
+        <record id="view_vendor_order_tree" model="ir.ui.view">
+            <field name="name">vendor.order.list</field>
+            <field name="model">vendor.order</field>
+            <field name="arch" type="xml">
+                <list string="Vendor Orders">
+                    <field name="system_order_number"/>
+                    <field name="order_date"/>
+                    <field name="vendor_id"/>
+                    <field name="brand"/>
+                    <field name="car_type"/>
+                    <field name="color"/>
+                    <field name="model_year"/>
+                    <field name="purchase_price"/>
+                    <field name="state" widget="badge"
+                           decoration-info="state == 'ordered'"
+                           decoration-primary="state == 'confirmed'"
+                           decoration-warning="state == 'in_transit'"
+                           decoration-success="state in ['delivered', 'fleet_added']"/>
+                    <field name="is_added_to_fleet" widget="boolean"/>
+                </list>
+            </field>
+        </record>
+
+        <!-- Vendor Order Form View -->
+        <record id="view_vendor_order_form" model="ir.ui.view">
+            <field name="name">vendor.order.form</field>
+            <field name="model">vendor.order</field>
+            <field name="arch" type="xml">
+                <form string="Vendor Order">
+                    <header>
+                        <button name="action_confirm_order" string="Confirm Order"
+                                type="object" invisible="state != 'ordered'"
+                                class="oe_highlight"/>
+                        <button name="action_mark_in_transit" string="Mark In Transit"
+                                type="object" invisible="state != 'confirmed'"/>
+                        <button name="action_mark_delivered" string="Mark Delivered"
+                                type="object" invisible="state != 'in_transit'"
+                                class="oe_highlight"/>
+                        <button name="action_create_fleet_vehicle" string="Add to Fleet"
+                                type="object" invisible="state != 'delivered' or fleet_vehicle_id"
+                                class="oe_highlight"/>
+                        <button name="action_cancel" string="Cancel"
+                                type="object" invisible="state in ['delivered', 'fleet_added', 'cancelled']"/>
+                        <field name="state" widget="statusbar"
+                               statusbar_visible="ordered,confirmed,in_transit,delivered,fleet_added"/>
+                    </header>
+                    <sheet>
+                        <div class="oe_button_box" name="button_box">
+                            <button name="action_create_fleet_vehicle"
+                                    type="object"
+                                    class="oe_stat_button"
+                                    icon="fa-car"
+                                    invisible="not fleet_vehicle_id">
+                                <div class="o_stat_info">
+                                    <field name="fleet_vehicle_id"/>
+                                    <span class="o_stat_text">Fleet Vehicle</span>
+                                </div>
+                            </button>
+                        </div>
+
+                        <group>
+                            <group string="Order Information">
+                                <field name="system_order_number"/>
+                                <field name="order_date"/>
+                                <field name="vendor_id" options="{'no_create': True}"/>
+                            </group>
+                            <group string="Vehicle Details">
+                                <field name="brand"/>
+                                <field name="car_type"/>
+                                <field name="color"/>
+                                <field name="model_year"/>
+                            </group>
+                        </group>
+
+                        <notebook>
+                            <page string="Financial Details" name="financial">
+                                <group>
+                                    <group>
+                                        <field name="purchase_price"/>
+                                        <field name="currency_id" invisible="1"/>
+                                        <field name="invoice_number"/>
+                                    </group>
+                                    <group>
+                                        <field name="expected_delivery_date"/>
+                                        <field name="actual_delivery_date"/>
+                                        <field name="delivery_location"/>
+                                    </group>
+                                </group>
+                            </page>
+
+                            <page string="Vehicle Information" name="vehicle_info">
+                                <group>
+                                    <group>
+                                        <field name="chassis_number"/>
+                                    </group>
+                                    <group>
+                                        <field name="is_added_to_fleet" readonly="1"/>
+                                        <field name="fleet_vehicle_id" readonly="1"/>
+                                    </group>
+                                </group>
+                            </page>
+
+                            <page string="Notes" name="notes">
+                                <field name="notes" placeholder="Add any notes about this order..."/>
+                            </page>
+
+                            <page string="Import Info" name="import_info" invisible="not import_reference">
+                                <group>
+                                    <field name="import_reference" readonly="1"/>
+                                </group>
+                            </page>
+                        </notebook>
+                    </sheet>
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids"/>
+                        <field name="message_ids"/>
+                    </div>
+                </form>
+            </field>
+        </record>
+
+        <!-- Vendor Order Search View - SIMPLIFIED -->
+        <record id="view_vendor_order_search" model="ir.ui.view">
+            <field name="name">vendor.order.search</field>
+            <field name="model">vendor.order</field>
+            <field name="arch" type="xml">
+                <search string="Search Vendor Orders">
+                    <field name="system_order_number"/>
+                    <field name="vendor_id"/>
+                    <field name="brand"/>
+                    <field name="car_type"/>
+                </search>
+            </field>
+        </record>
+
+        <!-- Vendor Order Action -->
+        <record id="action_vendor_order" model="ir.actions.act_window">
+            <field name="name">Vendor Orders</field>
+            <field name="res_model">vendor.order</field>
+            <field name="view_mode">list,form</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Create your first vendor order!
+                </p>
+                <p>
+                    Track vehicles ordered from vendors/suppliers.
+                </p>
+            </field>
+        </record>
+
+        <!-- Import Wizard Form -->
+        <record id="view_vendor_order_import_wizard_form" model="ir.ui.view">
+            <field name="name">vendor.order.import.wizard.form</field>
+            <field name="model">vendor.order.import.wizard</field>
+            <field name="arch" type="xml">
+                <form string="Import Vendor Orders">
+                    <group invisible="context.get('show_results')">
+                        <group>
+                            <field name="file" filename="filename"/>
+                            <field name="filename" invisible="1"/>
+                        </group>
+                        <group>
+                            <field name="create_vendors"/>
+                            <field name="skip_duplicates"/>
+                        </group>
+                    </group>
+
+                    <group invisible="not context.get('show_results')">
+                        <field name="result_message" nolabel="1"/>
+                    </group>
+
+                    <footer>
+                        <button string="Import" name="action_import" type="object"
+                                class="btn-primary" invisible="context.get('show_results')"/>
+                        <button string="View Orders" name="action_view_orders" type="object"
+                                class="btn-primary" invisible="not context.get('show_results')"/>
+                        <button string="Close" special="cancel"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+
+        <!-- Import Wizard Action -->
+        <record id="action_vendor_order_import" model="ir.actions.act_window">
+            <field name="name">Import Vendor Orders</field>
+            <field name="res_model">vendor.order.import.wizard</field>
+            <field name="view_mode">form</field>
+            <field name="target">new</field>
+        </record>
+
+    </data>
+</odoo>
